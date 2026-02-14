@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+
+:root {
+    --primary: #ff4d6d;
+    --secondary: #ff85a1;
+    --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+    --surprise-bg: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg-gradient);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Glassmorphism Card Style */
+.main-card, .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 40px 30px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+    z-index: 10;
+    animation: fadeInUp 1s ease;
+}
+
+.surprise-page .glass-card { max-width: 450px; background: rgba(255, 255, 255, 0.3); }
+
+/* Elements */
+.photo-frame {
+    width: 180px; height: 180px;
+    margin: 0 auto 25px;
+    position: relative;
+}
+
+.photo-frame img {
+    width: 100%; height: 100%;
+    border-radius: 25px;
+    object-fit: cover;
+    border: 4px solid white;
+}
+
+h1, h2 { font-family: 'Dancing Script', cursive; color: var(--primary); margin-bottom: 15px; }
+h1 { font-size: 2.2rem; }
+h2 { font-size: 2.5rem; }
+
+#typing-text, p { color: #555; line-height: 1.6; margin-bottom: 20px; font-size: 1rem; }
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white; border: none; padding: 15px 30px; border-radius: 15px;
+    font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+.btn-primary:hover { transform: scale(1.05); }
+
+.btn-secondary { background: #ddd; border: none; padding: 15px 30px; border-radius: 15px; cursor: pointer; }
+
+.quiz-btns { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+
+/* Animations */
+.heart-float, .floating-item {
+    position: fixed; top: -10vh; pointer-events: none; z-index: 1;
+    animation: fallAnimation linear forwards;
+}
+
+@keyframes fallAnimation {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#noButton {
+    transition: all 0.2s ease; /* Memberikan efek gerak yang halus saat pindah */
+    z-index: 999; /* Memastikan tombol tetap di lapisan paling atas */
+}
+
+/* Tambahkan ini untuk memastikan tombol gak ketutupan card */
+.quiz-btns {
+    position: relative;
+    min-height: 50px; /* Memberi ruang agar tombol gak numpuk */
+}
+
+.surprise-page { background: var(--surprise-bg); }
